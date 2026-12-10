@@ -2,7 +2,15 @@
 
 
 #### 概要
-一覧表示→詳細表示(keiyo2.ejsやkeiyo2_deatil.ejsのような形)
+
+本システムは今年の良かった曲・面白かったゲーム・好きなタバコについて登録・閲覧を行うWebアプリケーションである
+- 本システムで可能なこと
+三つの議題について一覧ページの閲覧　また各コンテンツに対しての詳細ページの閲覧
+ユーザによる議題に対して、新しい項目の追加・削除・編集
+
+本システムは今年の良かった曲・面白かったゲーム・好きなタバコの三種について、すべて同じページ構造・ページ遷移を取っており、リソース名も統一されている(データの項目のみ一部異なる)
+
+
 
 #### データ構造(スキーム)
 
@@ -10,35 +18,64 @@
 
 項目名 | 型 | 内容 
 -|-|-
-id | 数値 | 通し番号 | 
-title | 文字列 | ゲーム名 | 
-release | 文字列 | 発売日 | 
-genre | 文字列 | ゲームのジャンル |
-price | 文字列 | 値段(円)
-commnet | 文字列 | 感想・言っておきたいことなど
+id | 数値(表示用) | 通し番号 
+title | 文字列 | ゲーム名 
+price | 数値 | 値段(円)
+genre | 文字列 | ゲームのジャンル 
+release | 文字列(type="date") | 発売日 
+comment | 文字列 | 感想・言っておきたいことなど
 
 - 今年の良かった曲5選
 
 項目名 | 型 | 内容
 -|-|-
-id | 数値 | 通し番号
+id | 数値(表示用) | 通し番号
 title | 文字列 | 曲名
 artist | 文字列 | 歌手名
-genre | 文字列 | ジャンル
-release | 文字列 | リリース日
+genre | 文字列 | 音楽のジャンル
+release | 文字列(type="date") | リリース日
 comment | 文字列 | 感想・言っておきたいことなど
 
 - 好きなタバコ3選
 
 項目名 | 型 | 内容
 -|-|-
-id | 数値 | 通し番号
+id | 数値(表示用) | 通し番号
 brand | 文字列 | 銘柄
-price | 文字列 | 値段(円)
-tar | 文字列 | タール(mg)
-nicotine | 文字列 | ニコチン(mg)
+price | 数値 | 値段(円)
+tar | 数値 | タール(mg)
+nicotine | 数値 | ニコチン(mg)
 comment | 文字列 | 感想・言っておきたいことなど
 
+idについて：一覧表示ページで表示しているidはすべて表示用の番号であり、URLの:numberに入力する値はすべて配列の番号(0スタート)となっている　新しく追加したデータのidは、登録されているデータのidの最大値＋1 とする(データが無い場合は1)　これにより削除のあとに追加してもidは重複しない　ただし、最大のidのデータを削除した場合はそのidが再び使われる
+
+#### データの値
+
+- 好きな曲5選
+
+id | title | artist | genre | release | comment   
+-|-|-|-|-|-
+1 | Ghost Sequence | East Of Eden| ロック | 2026-11-04 | （記入）
+2 | ロックスター様 | ≒JOY | ロック | 2026-11-25 | （記入）
+3 | Dreamer(PGR Ver.) | PENGUIN RESEARCH | ロック | 2026-04-22 | （記入）
+4 | タイムカプセル(feat.Yuaru & Nenne) | *Luna | ボカロ | 2026-09-14日 | （記入）
+5 | 桜心中 | 御莉姫 | ロック | 2026-04-08 | （記入）
+
+- 面白かったゲーム3選
+
+id | title | price | genre | release | comment   
+-|-|-|-|-|-
+1 | Hollow knight | 1700 | メトロイドヴァニア | 2017-02-24 | （記入）
+2 | スーパーダンガンロンパ2　さよなら絶望学園 | 1960 | 推理ADV | 2012-07-26 | （記入）
+3 | ポケモンチャンピオンズ | 0 | ターン制ストラテジー | 2026-04-08 | （記入）
+
+- 好きなタバコ3選
+
+id | brand | price | tar | nicotine | comment   
+-|-|-|-|-|-
+1 | ウィンストン・キャスター | 540 | 12 | 0.9 | （記入）
+2 | キャメル・クラフト・6・ボックス | 450 | 6 | 0.6 | （記入）
+3 | メビウス・ライト・ボックス | 580 | 8 | 0.6 | （記入）
 
 #### ページ遷移
 
@@ -46,39 +83,67 @@ comment | 文字列 | 感想・言っておきたいことなど
 
 stateDiagram-v2
 [*] --> 一覧表示
-一覧表示 --> 詳細表示: res.render(href)
-詳細表示 --> 編集画面: res.render
-詳細表示 --> 削除画面: res.redirect
-一覧表示 --> 追加画面: res.redirect
-追加画面 --> 一覧表示: POST/music
-編集画面 --> 登録完了ページ: res.render
-削除画面 --> 削除確認画面: res.redirect
-削除確認画面 --> 登録完了ページ: res.render
-登録完了ページ --> 一覧表示: db(テンプレート)
+一覧表示 --> 詳細表示: titleもしくはbrandをクリック
+詳細表示 --> 編集画面: 編集リンクをクリック
+詳細表示 --> 削除確認画面: 削除リンクをクリック
+一覧表示 --> 追加画面: 追加リンクをクリック
+追加画面 --> 登録完了ページ: 追加ボタンをクリック
+編集画面 --> 登録完了ページ: 登録ボタンをクリック
+削除確認画面 --> 一覧表示: 削除するをクリック
+登録完了ページ --> 一覧表示: 一覧表示リンクをクリック
 
 ```
-~~~
-app.get
-~~~
-でhtmlを取得、ejsを用いて表示と遷移を行う
+
+削除処理のみ登録完了ページを通らない理由：削除は配列の番号で行うため、完了ページを表示した状態で再読み込みを行うと別のデータ(後ろのデータが繰り上がるため、同じ番号の別のデータ)が消えてしまう　それを防ぐために一覧へリダイレクトしている
 
 
 #### ページ構造
 
-- とくに音楽について
+- 今年の曲5選
 
-ページ | リソース名 | 中身
+リソース名 | ページ | 中身
 -|-|-|
-GET/music | 一覧表示 | 表(id、title、artist) titleから詳細リンク　追加リンク
-GET/music/:number | 詳細表示 | 全5曲の表＋編集リンク、削除リンク
-GET/music/add |追加画面 | 空のリンク　--> POST/music
-GET/music/delete/:delete_confirm | 削除画面 | 削除確認リンク
-GET/music/delete_confirm/:number | 削除確認画面 | 項目を削除し、res.redirect --> 一覧表示リンク
+GET/music | 一覧表示 | 表(id、title)を表示　詳細リンクのURLには配列の番号を使用　titleから詳細リンク、追加リンク
+GET/music/:number | 詳細表示 | 1曲の表＋編集リンク、削除リンク
+GET/music/add |追加画面 | 空のフォームをPOST/musicで送る
+POST/music | 追加処理 | pushで追加し、res.renderで登録完了ページへ
+GET/music/edit/:number | 編集画面 | 登録されている今の値が入ったフォームをPOST/music/update/:numberへ
+POST/music/update/:number | 更新処理 | 値を書き換えて、登録完了ページへres.renderで遷移
+GET/music/confirm/:number | 削除確認画面 | 削除する項目の表示、削除かやめるかの選択
+GET/music/delete/:number | 削除処理 | spliceで削除　一覧表示ページへres.redirect
 
 
+- 好きなタバコ3選
+
+リソース名 | ページ | 中身
+-|-|-|
+GET/cigarette | 一覧表示 | 表(id、brand)を表示　詳細リンクのURLには配列の番号を使用　brandから詳細リンク、追加リンク
+GET/cigarette/:number | 詳細表示 | 一項目の表＋編集リンク、削除リンク
+GET/cigarette/add |追加画面 | 空のフォームをPOST/cigaretteで送る
+POST/cigarette | 追加処理 | pushで追加し、res.renderで登録完了ページへ
+GET/cigarette/edit/:number | 編集画面 |  登録されている今の値が入ったフォームをPOST/cigarette/update/:numberへ
+POST/cigarette/update/:number | 更新処理 | 値を書き換えて、登録完了ページへres.renderで遷移
+GET/cigarette/confirm/:number | 削除確認画面 | 削除する項目の表示、削除かやめるかの選択
+GET/cigarette/delete/:number | 削除処理 | spliceで削除　一覧表示ページへres.redirect
+
+
+- 面白かったゲーム3選
+
+リソース名 | ページ | 中身
+-|-|-|
+GET/game | 一覧表示 | 表(id、title)を表示　詳細リンクのURLには配列の番号を使用　titleから詳細リンク、追加リンク
+GET/game/:number | 詳細表示 | 一項目の表＋編集リンク、削除リンク
+GET/game/add |追加画面 | 空のフォームをPOST/gameで送る
+POST/game | 追加処理 | pushで追加し、res.renderで登録完了ページへ
+GET/game/edit/:number | 編集画面 |  登録されている今の値が入ったフォームをPOST/game/update/:numberへ
+POST/game/update/:number | 更新処理 | 値を書き換えて、登録完了ページへres.renderで遷移
+GET/game/confirm/:number | 削除確認画面 | 削除する項目の表示、削除かやめるかの選択
+GET/game/delete/:number | 削除処理 | spliceで削除　一覧表示ページへres.redirect
+
+登録完了ページについて：登録完了ページは追加処理と更新処理がres.renderで表示するテンプレートであり一覧表示へのリンクを置くものとする
 
 #### 三つの案
-- 面白いゲーム3選
+- 面白かったゲーム3選
 ・Hollow knight
 ・スーパーダンガンロンパ2　さよなら絶望学園
 ・ポケモンチャンピオンズ
@@ -91,7 +156,7 @@ GET/music/delete_confirm/:number | 削除確認画面 | 項目を削除し、res
 ・桜心中
 
 - 好きなタバコ3選
-・ウィンストン　フィルター
-・キャメルクラフト　6mm
-・メビウス　8mm
+・ウィンストン・フィルター
+・キャメル・クラフト・6・ボックス
+・メビウス・ライト・ボックス
 
