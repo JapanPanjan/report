@@ -50,7 +50,6 @@ comment | 文字列 | 感想・言っておきたいことなど
 idについて：一覧表示ページで表示しているidはすべて表示用の番号であり、URLの:numberに入力する値はすべて配列の番号(0スタート)となっている　新しく追加したデータのidは、登録されているデータのidの最大値＋1 とする(データが無い場合は1)　これにより削除のあとに追加してもidは重複しない　ただし、最大のidのデータを削除した場合はそのidが再び使われる
 
 ### 初期データの値
-
 - 今年の良かった曲5選
 
 id | title | artist | genre | release | comment   
@@ -76,6 +75,7 @@ id | brand | price | tar | nicotine | comment
 1 | ウィンストン・フィルター | 540 | 12 | 0.9 | （記入）
 2 | キャメル・クラフト・6・ボックス | 450 | 6 | 0.6 | （記入）
 3 | メビウス・ライト・ボックス | 580 | 8 | 0.6 | （記入）
+
 
 ### ページ遷移
 
@@ -141,3 +141,17 @@ GET/game/confirm/:number | 削除確認画面 | 削除する項目の表示、�
 GET/game/delete/:number | 削除処理 | spliceで削除　一覧表示ページへres.redirect
 
 登録完了ページについて：登録完了ページは追加処理と更新処理がres.renderで表示するテンプレートであり一覧表示へのリンクを置くものとする
+
+### リソースごとの機能の詳細
+- 今年の良かった曲5選
+
+リソース名 | 受け取る値 | 処理 | 返し方 | 例外処理
+-|-|-|-|-
+GET/music | なし | なし |
+GET/music/:number | req.params.number |　配列から指定されたデータ一件を取り出す | 
+GET/music/add | なし | なし |
+POST/music | req.bodyの各項目(title・artist・genre・release・comment) | (a):idを新しく決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 |
+GET/music/edit/:number | req.params.number |　編集する一件のデータを取り出す | 
+POST/music/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする |
+GET/music/confirm/:number | req.params.number | 削除する一件のデータを取り出す |
+GET/music/delete/:number | req.params.number | spliceで選択された番号のデータを削除
