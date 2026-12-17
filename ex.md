@@ -1,4 +1,4 @@
-## レポート 草案
+## 開発者向け仕様書
 
 
 ### 概要
@@ -9,6 +9,7 @@
 ユーザによる議題に対して、新しい項目の追加・削除・編集
 
 本システムは今年の良かった曲・面白かったゲーム・好きなタバコの三種について、すべて同じページ構造・ページ遷移を取っており、リソース名も統一されている(データの項目のみ一部異なる)
+また授業で説明されていないコード、技術に関しては一切用いていない
 
 
 
@@ -54,27 +55,27 @@ idについて：一覧表示ページで表示しているidはすべて表示�
 
 id | title | artist | genre | release | comment   
 -|-|-|-|-|-
-1 | Ghost Sequence | East Of Eden| ロック | 2026-11-04 | （記入）
-2 | ロックスター様 | ≒JOY | ロック | 2026-11-25 | （記入）
-3 | Dreamer(PGR Ver.) | PENGUIN RESEARCH | ロック | 2026-04-22 | （記入）
-4 | タイムカプセル(feat.Yuaru & Nenne) | *Luna | ボカロ | 2026-09-14 | （記入）
-5 | 桜心中 | 御莉姫 | ロック | 2026-04-08 | （記入）
+1 | Ghost Sequence | East Of Eden| ロック | 2026-11-04 | 音が神
+2 | ロックスター様 | ≒JOY | ロック | 2026-11-25 | アイドル曲なのにロック調で素晴らしい
+3 | Dreamer(PGR Ver.) | PENGUIN RESEARCH | ロック | 2026-04-22 | 堀江、ありがとう
+4 | タイムカプセル(feat.Yuaru & Nenne) | *Luna | ボカロ | 2026-09-14 | アークナイツと迷った
+5 | 桜心中 | 御莉姫 | ロック | 2026-04-08 | 20年前すぎる、曲調が
 
 - 面白かったゲーム3選
 
 id | title | price | genre | release | comment   
 -|-|-|-|-|-
-1 | Hollow knight | 1700 | メトロイドヴァニア | 2017-02-24 | （記入）
-2 | スーパーダンガンロンパ2　さよなら絶望学園 | 1960 | 推理ADV | 2012-07-26 | （記入）
-3 | ポケモンチャンピオンズ | 0 | ターン制ストラテジー | 2026-04-08 | （記入）
+1 | Hollow knight | 1700 | メトロイドヴァニア | 2017-02-24 | 減点方式だと終わり、加点方式で神ゲー
+2 | スーパーダンガンロンパ2　さよなら絶望学園 | 1960 | 推理ADV | 2012-07-26 | 問答無用、最高のゲーム　新作も買ってください
+3 | ポケモンチャンピオンズ | 0 | ターン制ストラテジー | 2026-04-08 | スマホでポケモン対戦できるの革命や
 
 - 好きなタバコ3選
 
 id | brand | price | tar | nicotine | comment   
 -|-|-|-|-|-
-1 | ウィンストン・フィルター | 540 | 12 | 0.9 | （記入）
-2 | キャメル・クラフト・6・ボックス | 450 | 6 | 0.6 | （記入）
-3 | メビウス・ライト・ボックス | 580 | 8 | 0.6 | （記入）
+1 | ウィンストン・フィルター | 540 | 12 | 0.9 | 一番うまいと思います　香りが芳醇
+2 | キャメル・クラフト・6・ボックス | 450 | 6 | 0.6 | 金なし最善手　安定択
+3 | メビウス・ライト・ボックス | 580 | 8 | 0.6 | ヤニネコも大好き　たまに吸うと美味しい
 
 
 ### ページ遷移
@@ -163,9 +164,9 @@ GET/music/delete/:number | req.params.number | spliceで選択された番号の
 GET/game | なし | なし | res.render('game')に配列全体を渡す | なし
 GET/game/:number | req.params.number |　配列から指定されたデータ一件を取り出す | res.render('game_detail')に取り出された一件のデータと番号を渡す| 存在しないデータの場合は404
 GET/game/add | なし | なし | res.redirect('/public/game_new.html') | なし
-POST/game | req.bodyの各項目(title・price・genre・release・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('game_done')に追加したデータを渡す | なし
+POST/game | req.bodyの各項目(title・price・genre・release・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('game_done')に追加したデータを渡す　この時、priceはNumber()で数値に変換 | なし
 GET/game/edit/:number | req.params.number |　編集する一件のデータを取り出す | res.render('game_edit')に編集前のデータと番号を渡す | 存在しないデータの場合は404
-POST/game/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('game_done')に更新したデータを渡す | 存在しないデータの場合は404
+POST/game/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('game_done')に更新したデータを渡す　この時、priceはNumber()で数値に変換 | 存在しないデータの場合は404
 GET/game/confirm/:number | req.params.number | 削除する一件のデータを取り出す | res.render('game_confirm')に削除するデータと番号を渡す | 存在しないデータの場合は404
 GET/game/delete/:number | req.params.number | spliceで選択された番号のデータを削除 | res.redirect('/game') | 存在しないデータの場合は404
 
@@ -176,8 +177,8 @@ GET/game/delete/:number | req.params.number | spliceで選択された番号の�
 GET/cigarette | なし | なし | res.render('cigarette')に配列全体を渡す | なし
 GET/cigarette/:number | req.params.number |　配列から指定されたデータ一件を取り出す | res.render('cigarette_detail')に取り出された一件のデータと番号を渡す| 存在しないデータの場合は404
 GET/cigarette/add | なし | なし | res.redirect('/public/cigarette_new.html') | なし
-POST/cigarette | req.bodyの各項目(brand・price・tar・nicotine・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('cigarette_done')に追加したデータを渡す | なし
+POST/cigarette | req.bodyの各項目(brand・price・tar・nicotine・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('cigarette_done')に追加したデータを渡す　この時、price、nicotine、tarはNumber()で数値に変換 | なし
 GET/cigarette/edit/:number | req.params.number |　編集する一件のデータを取り出す | res.render('cigarette_edit')に編集前のデータと番号を渡す | 存在しないデータの場合は404
-POST/cigarette/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('cigarette_done')に更新したデータを渡す | 存在しないデータの場合は404
+POST/cigarette/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('cigarette_done')に更新したデータを渡す　この時、price、nicotine、tarはNumber()で数値に変換  | 存在しないデータの場合は404
 GET/cigarette/confirm/:number | req.params.number | 削除する一件のデータを取り出す | res.render('cigarette_confirm')に削除するデータと番号を渡す | 存在しないデータの場合は404
 GET/cigarette/delete/:number | req.params.number | spliceで選択された番号のデータを削除 | res.redirect('/cigarette') | 存在しないデータの場合は404
