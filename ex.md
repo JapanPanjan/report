@@ -147,11 +147,37 @@ GET/game/delete/:number | 削除処理 | spliceで削除　一覧表示ページ
 
 リソース名 | 受け取る値 | 処理 | 返し方 | 例外処理
 -|-|-|-|-
-GET/music | なし | なし |
-GET/music/:number | req.params.number |　配列から指定されたデータ一件を取り出す | 
-GET/music/add | なし | なし |
-POST/music | req.bodyの各項目(title・artist・genre・release・comment) | (a):idを新しく決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 |
-GET/music/edit/:number | req.params.number |　編集する一件のデータを取り出す | 
-POST/music/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする |
-GET/music/confirm/:number | req.params.number | 削除する一件のデータを取り出す |
-GET/music/delete/:number | req.params.number | spliceで選択された番号のデータを削除
+GET/music | なし | なし | res.render('music')に配列全体を渡す | なし
+GET/music/:number | req.params.number |　配列から指定されたデータ一件を取り出す | res.render('music_detail')に取り出された一件のデータと番号を渡す| 存在しないデータの場合は404
+GET/music/add | なし | なし | res.redirect('/public/music_new.html') | なし
+POST/music | req.bodyの各項目(title・artist・genre・release・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('music_done')に追加したデータを渡す | なし
+GET/music/edit/:number | req.params.number |　編集する一件のデータを取り出す | res.render('music_edit')に編集前のデータと番号を渡す | 存在しないデータの場合は404
+POST/music/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('music_done')に更新したデータを渡す | 存在しないデータの場合は404
+GET/music/confirm/:number | req.params.number | 削除する一件のデータを取り出す | res.render('music_confirm')に削除するデータと番号を渡す | 存在しないデータの場合は404
+GET/music/delete/:number | req.params.number | spliceで選択された番号のデータを削除 | res.redirect('/music') | 存在しないデータの場合は404
+
+- 面白かったゲーム3選
+
+リソース名 | 受け取る値 | 処理 | 返し方 | 例外処理
+-|-|-|-|-
+GET/game | なし | なし | res.render('game')に配列全体を渡す | なし
+GET/game/:number | req.params.number |　配列から指定されたデータ一件を取り出す | res.render('game_detail')に取り出された一件のデータと番号を渡す| 存在しないデータの場合は404
+GET/game/add | なし | なし | res.redirect('/public/game_new.html') | なし
+POST/game | req.bodyの各項目(title・price・genre・release・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('game_done')に追加したデータを渡す | なし
+GET/game/edit/:number | req.params.number |　編集する一件のデータを取り出す | res.render('game_edit')に編集前のデータと番号を渡す | 存在しないデータの場合は404
+POST/game/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('game_done')に更新したデータを渡す | 存在しないデータの場合は404
+GET/game/confirm/:number | req.params.number | 削除する一件のデータを取り出す | res.render('game_confirm')に削除するデータと番号を渡す | 存在しないデータの場合は404
+GET/game/delete/:number | req.params.number | spliceで選択された番号のデータを削除 | res.redirect('/game') | 存在しないデータの場合は404
+
+- 好きなタバコ3選
+
+リソース名 | 受け取る値 | 処理 | 返し方 | 例外処理
+-|-|-|-|-
+GET/cigarette | なし | なし | res.render('cigarette')に配列全体を渡す | なし
+GET/cigarette/:number | req.params.number |　配列から指定されたデータ一件を取り出す | res.render('cigarette_detail')に取り出された一件のデータと番号を渡す| 存在しないデータの場合は404
+GET/cigarette/add | なし | なし | res.redirect('/public/cigarette_new.html') | なし
+POST/cigarette | req.bodyの各項目(brand・price・tar・nicotine・comment) | (a):idを現在ある最大の値に対して+1で決める　(b):そのidと受け取った値で一件のデータを作成　(c):pushで追加 | res.render('cigarette_done')に追加したデータを渡す | なし
+GET/cigarette/edit/:number | req.params.number |　編集する一件のデータを取り出す | res.render('cigarette_edit')に編集前のデータと番号を渡す | 存在しないデータの場合は404
+POST/cigarette/update/:number | req.params.number、req.bodyの変更内容 | 受け取った番号のデータを、元のデータに対して上書きする | res.render('cigarette_done')に更新したデータを渡す | 存在しないデータの場合は404
+GET/cigarette/confirm/:number | req.params.number | 削除する一件のデータを取り出す | res.render('cigarette_confirm')に削除するデータと番号を渡す | 存在しないデータの場合は404
+GET/cigarette/delete/:number | req.params.number | spliceで選択された番号のデータを削除 | res.redirect('/cigarette') | 存在しないデータの場合は404
