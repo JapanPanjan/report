@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>を登録しました</h2>
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>タイトル</td><td><%= data.title %></td></tr>
+      <tr><td>アーティスト</td><td><%= data.artist %></td></tr>
+      <tr><td>ジャンル</td><td><%= data.genre %></td></tr>
+      <tr><td>リリース日</td><td><%= data.release %></td></tr>
+      <tr><td>コメント</td><td><%= data.comment %></td></tr>
+      <!-- 送られたデータを表示するのみ-->
+    </table>
+    <a href="/music/">一覧表示へ</a>
+</body>
+</html>
