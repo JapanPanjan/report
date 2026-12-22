@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/game/update/<%= id %>" method="POST"> 
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr> <!-- idの変更をできないように固定-->
+      <tr><td>タイトル</td><td><input type="text" name="title" value="<%= data.title %>"></td></tr>
+      <tr><td>値段(円)</td><td><input type="number" name="price" value="<%= data.price %>"></td></tr>
+      <tr><td>ジャンル</td><td><input type="text" name="genre" value="<%= data.genre %>"></td></tr>
+      <tr><td>発売日</td><td><input type="date" name="release" value="<%= data.release %>"></td></tr>
+      <tr><td>コメント</td><td><input type="text" name="comment" value="<%= data.comment %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/game/">ゲーム一覧に戻る</a>
+</body>
+</html>

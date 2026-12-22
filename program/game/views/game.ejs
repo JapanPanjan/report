@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ゲーム一覧</title>
+</head>
+<body>
+    <h2>面白かったゲームの一覧情報</h2>
+    <table>
+        <tr><th>ID</th><th>タイトル</th></tr>
+      <% let number = 0 %>  <!-- 配列を数える(今回はgame全体をdataで受け取っている)ために変数を0に-->
+      <% for( let row of data ) { %> <!--for文でrowに入ったdataを表示-->
+        <tr><td><%= row.id %></td>
+        <td><a href="/game/<%= number %>"><%= row.title %></a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/game/add">追加</a>
+</body>
+</html>

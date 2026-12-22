@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.brand %></title>
+</head>
+<body>
+  <h2><%= data.brand %>を登録しました</h2>
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr>
+      <tr><td>銘柄</td><td><%= data.brand %></td></tr>
+      <tr><td>値段(円)</td><td><%= data.price %></td></tr>
+      <tr><td>タール(mg)</td><td><%= data.tar %></td></tr>
+      <tr><td>ニコチン(mg)</td><td><%= data.nicotine %></td></tr>
+      <tr><td>コメント</td><td><%= data.comment %></td></tr>
+      <!-- 送られたデータを表示するのみ-->
+    </table>
+    <a href="/cigarette/">一覧表示へ</a>
+</body>
+</html>

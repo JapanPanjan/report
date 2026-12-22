@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.brand %></title>
+</head>
+<body>
+  <h2><%= data.brand %>の編集</h2>
+  <form action="/cigarette/update/<%= id %>" method="POST"> 
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ID</td><td><%= data.id %></td></tr> <!-- idの変更をできないように固定-->
+      <tr><td>銘柄</td><td><input type="text" name="brand" value="<%= data.brand %>"></td></tr>
+      <tr><td>値段(円)</td><td><input type="number" name="price" value="<%= data.price %>"></td></tr>
+      <tr><td>タール(mg)</td><td><input type="number" name="tar" value="<%= data.tar %>"></td></tr>
+      <tr><td>ニコチン(mg)</td><td><input type="number" name="nicotine" step="0.1" value="<%= data.nicotine %>"></td></tr>
+      <tr><td>コメント</td><td><input type="text" name="comment" value="<%= data.comment %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/cigarette/">タバコ一覧に戻る</a>
+</body>
+</html>

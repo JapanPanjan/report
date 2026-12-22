@@ -7,7 +7,7 @@
 <body>
     <h2>良かった曲の一覧情報</h2>
     <table>
-        <th>ID</th><th>タイトル</th>
+        <tr><th>ID</th><th>タイトル</th></tr>
       <% let number = 0 %>  <!-- 配列を数える(今回はmusic全体をdataで受け取っている)ために変数を0に-->
       <% for( let row of data ) { %> <!--for文でrowに入ったdataを表示-->
         <tr><td><%= row.id %></td>

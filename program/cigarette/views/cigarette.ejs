@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>タバコ一覧</title>
+</head>
+<body>
+    <h2>好きなタバコの一覧情報</h2>
+    <table>
+        <tr><th>ID</th><th>銘柄</th></tr>
+      <% let number = 0 %>  <!-- 配列を数える(今回はcigarette全体をdataで受け取っている)ために変数を0に-->
+      <% for( let row of data ) { %> <!--for文でrowに入ったdataを表示-->
+        <tr><td><%= row.id %></td>
+        <td><a href="/cigarette/<%= number %>"><%= row.brand %></a></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/cigarette/add">追加</a>
+</body>
+</html>

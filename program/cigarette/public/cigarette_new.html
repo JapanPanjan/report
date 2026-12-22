@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/cigarette" method="POST">
+        <label for="brand">銘柄:</label>
+        <input type="text" name="brand" id="brand" required><br>
+
+        <label for="price">値段(円):</label>
+        <input type="number" name="price" id="price" required><br>
+
+        <label for="tar">タール(mg):</label>
+        <input type="number" name="tar" id="tar" required><br>
+
+        <label for="nicotine">ニコチン(mg):</label>
+        <input type="number" name="nicotine" id="nicotine" step="0.1" required><br>
+
+        <label for="comment">コメント:</label>
+        <input type="text" name="comment" id="comment" required><br>
+
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>
