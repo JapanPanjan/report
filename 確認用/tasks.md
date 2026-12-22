@@ -21,7 +21,7 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] HTTPメソッドとリソース名一覧 :writing_hand:
   - [x] データ構造 :writing_hand:
   - [x] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] 管理者向けドキュメントの構成
+- [x] 管理者向けドキュメントの構成
   - [x] インストールから起動までの手順確認 :computer:
   - [x] インストール方法 :writing_hand:
   - [x] 起動方法 :writing_hand:
@@ -29,14 +29,14 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
   - [x] 終了方法 :writing_hand:
   - [x] 分かっている不具合 :writing_hand:
 - [ ] 利用者向けドキュメントの作業
-  - [ ] 構成の検討 :thinking:
-  - [ ] スクリーンショットの保存と整理 :computer:
-  - [ ] 概要 :writing_hand:
-  - [ ] 使用できる機能 :writing_hand:
-  - [ ] 起動画面 :writing_hand:
-  - [ ] 一覧表示 :writing_hand:
-  - [ ] 詳細表示 :writing_hand:
-  - [ ] データ追加 :writing_hand:
-  - [ ] データ削除 :writing_hand:
-  - [ ] データ編集 :writing_hand:
+  - [x] 構成の検討 :thinking:
+  - [x] スクリーンショットの保存と整理 :computer:
+  - [x] 概要 :writing_hand:
+  - [x] 使用できる機能 :writing_hand:
+  - [x] 起動画面 :writing_hand:
+  - [x] 一覧表示 :writing_hand:
+  - [x] 詳細表示 :writing_hand:
+  - [x] データ追加 :writing_hand:
+  - [x] データ削除 :writing_hand:
+  - [x] データ編集 :writing_hand:
 - [ ] 提出 :tada:
